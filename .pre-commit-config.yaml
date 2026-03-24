@@ -1,0 +1,25 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: local
+    hooks:
+      - id: rust-fmt
+        name: rustfmt check
+        entry: cargo fmt --manifest-path rust-service/Cargo.toml -- --check
+        language: system
+      - id: rust-clippy
+        name: rust clippy
+        entry: cargo clippy --manifest-path rust-service/Cargo.toml --all-targets --all-features -- -D warnings
+        language: system
+      - id: go-fmt
+        name: go fmt
+        entry: bash -c 'cd go-gateway && go fmt ./...'
+        language: system
+      - id: go-lint
+        name: golangci-lint
+        entry: bash -c 'cd go-gateway && golangci-lint run ./...'
+        language: system

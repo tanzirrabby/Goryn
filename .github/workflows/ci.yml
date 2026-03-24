@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Rust fmt
+        run: cargo fmt --manifest-path rust-service/Cargo.toml -- --check
+      - name: Rust clippy
+        run: cargo clippy --manifest-path rust-service/Cargo.toml --all-targets --all-features -- -D warnings
+      - name: Rust test
+        run: cargo test --manifest-path rust-service/Cargo.toml
+
+      - name: Install golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: v1.60
+          working-directory: go-gateway
+      - name: Go test
+        run: cd go-gateway && go test ./...
