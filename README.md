@@ -92,7 +92,7 @@ Swagger/OpenAPI spec scaffold exists at `go-gateway/docs/swagger.yaml` and is al
 - **Distributed microservices** selected to satisfy independent deployability and layered responsibilities.
 - **Go gateway with ServeMux (Go 1.22+)** gives lightweight routing + modern method/path patterns without heavy frameworks.
 - **Rust tonic + Tokio** chosen for performant async gRPC + systems-level reliability.
-- **SQLx** provides async PostgreSQL access with strongly typed row mapping and connection pooling for safer data access.
+- **SQLx** provides async PostgreSQL access with compile-time checked queries (`query_as!`) for safer data access.
 - **Redis** is attached as cache/pub-sub integration point for low-latency shared state/event signaling.
 - **OpenTelemetry + Prometheus** provides vendor-neutral tracing and metrics for production diagnostics.
 - **Docker per service + Compose** ensures reproducible local orchestration while keeping each service independently deployable.
